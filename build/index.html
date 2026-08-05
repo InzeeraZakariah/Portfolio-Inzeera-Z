@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inzeera Z — AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1220;
+    --bg-alt:#0E1626;
+    --surface:#141F35;
+    --surface-2:#182746;
+    --text:#E7ECF3;
+    --text-dim:#8C9BB5;
+    --text-faint:#5C6B85;
+    --accent:#4CC9F0;
+    --accent-dim:rgba(76,201,240,0.12);
+    --warm:#F2A65A;
+    --warm-dim:rgba(242,166,90,0.12);
+    --border:rgba(231,236,243,0.09);
+    --border-strong:rgba(231,236,243,0.16);
+    --radius:14px;
+    --maxw:1080px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(76,201,240,0.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(242,166,90,0.05), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Space Grotesk', sans-serif;
+    margin:0;
+    letter-spacing:-0.02em;
+  }
+
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  a{color:inherit; text-decoration:none;}
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  ::selection{background:var(--accent); color:#0B1220;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(11,18,32,0.72);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:'JetBrains Mono', monospace;
+    font-size:14px; font-weight:600; color:var(--text);
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); flex-shrink:0;}
+  .nav-links{display:flex; gap:28px; font-size:13px; font-family:'JetBrains Mono', monospace;}
+  .nav-links a{color:var(--text-dim); transition:color .2s;}
+  .nav-links a:hover{color:var(--accent);}
+  .nav-links .idx{color:var(--text-faint); margin-right:6px;}
+  @media (max-width:720px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:100px 0 60px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--accent);
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:24px; height:1px; background:var(--accent);
+  }
+  .hero h1{
+    font-size:clamp(38px, 6.2vw, 68px);
+    font-weight:700;
+    color:var(--text);
+    line-height:1.04;
+  }
+  .hero h1 .accent{color:var(--accent);}
+  .hero-sub{
+    max-width:600px;
+    margin-top:22px;
+    font-size:16.5px;
+    color:var(--text-dim);
+  }
+  .hero-cta{
+    margin-top:34px;
+    display:flex; gap:14px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    padding:12px 20px;
+    border-radius:8px;
+    border:1px solid var(--border-strong);
+    transition:all .2s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn.primary{background:var(--accent); color:#071018; border-color:var(--accent); font-weight:600;}
+  .btn.primary:hover{background:#6ad4f2; box-shadow:0 0 24px rgba(76,201,240,0.35);}
+  .btn.ghost{color:var(--text); }
+  .btn.ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* ---------- PIPELINE SIGNATURE ---------- */
+  .pipeline{
+    margin-top:64px;
+    padding:26px 22px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow-x:auto;
+  }
+  .pipeline-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    margin-bottom:18px;
+  }
+  .pipeline-track{
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    min-width:640px;
+    gap:6px;
+  }
+  .pipeline-line{
+    position:absolute;
+    top:19px; left:19px; right:19px;
+    height:1px;
+    background:linear-gradient(90deg, var(--border-strong), var(--border-strong));
+    z-index:0;
+  }
+  .pipeline-line .flow{
+    position:absolute; top:-2px; left:0;
+    width:5px; height:5px; border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 8px 2px var(--accent);
+    animation:flow 3.6s linear infinite;
+  }
+  @keyframes flow{
+    0%{left:0%;}
+    100%{left:100%;}
+  }
+  .pipeline-node{
+    position:relative; z-index:1;
+    display:flex; flex-direction:column; align-items:center;
+    gap:10px;
+    flex:1;
+    text-align:center;
+  }
+  .pipeline-node .node-dot{
+    width:38px; height:38px;
+    border-radius:50%;
+    background:var(--bg-alt);
+    border:1px solid var(--border-strong);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; color:var(--accent);
+    flex-shrink:0;
+  }
+  .pipeline-node .node-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px; color:var(--text-dim);
+    white-space:nowrap;
+  }
+
+  /* ---------- STATS ---------- */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    margin-top:56px;
+  }
+  .stat{
+    background:var(--bg-alt);
+    padding:26px 20px;
+    text-align:left;
+  }
+  .stat .num{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:30px; font-weight:700; color:var(--text);
+  }
+  .stat .num .u{color:var(--accent);}
+  .stat .lbl{
+    margin-top:6px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px; color:var(--text-faint);
+    text-transform:uppercase; letter-spacing:0.06em;
+  }
+  @media (max-width:720px){ .stats{grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:100px 0;}
+  .section-head{
+    display:flex; align-items:baseline; gap:16px;
+    margin-bottom:44px;
+  }
+  .section-head .idx{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--text-faint); font-size:14px;
+  }
+  .section-head h2{font-size:30px; color:var(--text);}
+  .section-head .rule{flex:1; height:1px; background:var(--border);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:60px;
+  }
+  .about-grid p{color:var(--text-dim); font-size:15.5px; margin:0 0 16px;}
+  .edu-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:26px;
+  }
+  .edu-card .school{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:17px; color:var(--text);}
+  .edu-card .degree{color:var(--text-dim); font-size:14px; margin-top:8px;}
+  .edu-card .meta{
+    margin-top:18px; padding-top:18px; border-top:1px solid var(--border);
+    display:flex; justify-content:space-between;
+    font-family:'JetBrains Mono', monospace; font-size:12.5px;
+  }
+  .edu-card .meta .cgpa{color:var(--accent); font-weight:600;}
+  @media (max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{display:flex; flex-direction:column; gap:22px;}
+  .skill-row{
+    display:grid; grid-template-columns:180px 1fr;
+    gap:24px; align-items:start;
+    padding:18px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .skill-row:last-child{border-bottom:none;}
+  .skill-row .cat{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; color:var(--text-faint);
+    text-transform:uppercase; letter-spacing:0.06em;
+    padding-top:6px;
+  }
+  .chips{display:flex; flex-wrap:wrap; gap:9px;}
+  .chip{
+    font-size:13.5px; color:var(--text-dim);
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:7px 13px; border-radius:20px;
+    transition:all .2s;
+  }
+  .chip:hover{border-color:var(--accent); color:var(--accent);}
+  @media (max-width:640px){ .skill-row{grid-template-columns:1fr; gap:8px;} }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{display:flex; flex-direction:column;}
+  .exp-item{
+    display:grid; grid-template-columns:150px 1px 1fr;
+    gap:0;
+  }
+  .exp-item .when{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; color:var(--text-faint);
+    padding:4px 20px 40px 0;
+  }
+  .exp-item .rail{
+    position:relative; background:var(--border);
+  }
+  .exp-item .rail::before{
+    content:''; position:absolute; top:6px; left:50%;
+    transform:translateX(-50%);
+    width:9px; height:9px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent);
+  }
+  .exp-item .content{padding:0 0 40px 28px;}
+  .exp-item:last-child .content{padding-bottom:0;}
+  .exp-item:last-child .when{padding-bottom:0;}
+  .role{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:18px; color:var(--text);}
+  .org{color:var(--accent); font-size:13.5px; margin-top:4px; font-family:'JetBrains Mono', monospace;}
+  .exp-item ul{margin:14px 0 0; padding-left:18px; color:var(--text-dim); font-size:14.5px;}
+  .exp-item li{margin-bottom:8px;}
+  @media (max-width:640px){
+    .exp-item{grid-template-columns:1px 1fr; }
+    .exp-item .when{display:none;}
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .projects{display:flex; flex-direction:column; gap:20px;}
+  .project-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:32px;
+    transition:border-color .2s;
+  }
+  .project-card:hover{border-color:var(--border-strong);}
+  .project-head{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap;}
+  .project-head h3{font-size:20px; color:var(--text);}
+  .project-link{
+    font-family:'JetBrains Mono', monospace; font-size:12px;
+    color:var(--accent); border:1px solid rgba(76,201,240,0.3);
+    padding:6px 12px; border-radius:6px; white-space:nowrap;
+  }
+  .tech-tags{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0;}
+  .tech-tag{
+    font-family:'JetBrains Mono', monospace; font-size:11px;
+    color:var(--text-faint); background:var(--bg-alt);
+    padding:5px 10px; border-radius:5px; border:1px solid var(--border);
+  }
+  .project-card ul{margin:14px 0 0; padding-left:18px; color:var(--text-dim); font-size:14.5px;}
+  .project-card li{margin-bottom:8px;}
+
+  /* ---------- ACHIEVEMENTS ---------- */
+  .ach-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:16px;
+  }
+  .ach-card{
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:10px; padding:22px;
+    display:flex; gap:14px; align-items:flex-start;
+  }
+  .ach-card .mark{
+    font-family:'JetBrains Mono', monospace; color:var(--warm);
+    font-size:13px; flex-shrink:0; margin-top:2px;
+  }
+  .ach-card p{margin:0; font-size:14.5px; color:var(--text-dim);}
+  @media (max-width:640px){ .ach-grid{grid-template-columns:1fr;} }
+
+  /* ---------- BOTTOM GRID: patent / certs / papers ---------- */
+  .bottom-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  .bg-card{
+    padding:0;
+  }
+  .bg-card h4{
+    font-family:'JetBrains Mono', monospace; font-size:11.5px;
+    color:var(--text-faint); text-transform:uppercase; letter-spacing:0.08em;
+    margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--border);
+  }
+  .bg-card .entry{font-size:14px; color:var(--text-dim); margin-bottom:14px; line-height:1.5;}
+  .bg-card .entry .yr{color:var(--accent); font-family:'JetBrains Mono', monospace; font-size:12px;}
+  @media (max-width:800px){ .bottom-grid{grid-template-columns:1fr; gap:36px;} }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--border);
+    padding:70px 0 40px;
+  }
+  .contact-head h2{font-size:34px; margin-bottom:14px;}
+  .contact-head p{color:var(--text-dim); max-width:480px; margin-bottom:32px;}
+  .contact-links{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:60px;}
+  .foot-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:24px; border-top:1px solid var(--border);
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text-faint);
+    flex-wrap:wrap; gap:10px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo"><span class="dot"></span>inzeera.z</div>
+    <div class="nav-links">
+      <a href="#about"><span class="idx">01</span>About</a>
+      <a href="#skills"><span class="idx">02</span>Skills</a>
+      <a href="#experience"><span class="idx">03</span>Experience</a>
+      <a href="#projects"><span class="idx">04</span>Projects</a>
+      <a href="#more"><span class="idx">05</span>More</a>
+      <a href="#contact"><span class="idx">06</span>Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">AI Engineer &middot; Building on ML, GenAI &amp; RAG</div>
+  <h1>Inzeera Z<br>turns <span class="accent">data</span> into<br>decisions that hold up.</h1>
+  <p class="hero-sub">B.Tech (Hons) in AI &amp; Data Science, CGPA 9.01. I build end-to-end AI systems — from fine-tuned transformers to retrieval pipelines — using Python, PyTorch, FastAPI, and LangChain.</p>
+  <div class="hero-cta">
+    <a class="btn primary" href="#projects">View Projects →</a>
+    <a class="btn ghost" href="#contact">Get in Touch</a>
+  </div>
+
+  <div class="pipeline">
+    <div class="pipeline-label">// a typical build, end to end</div>
+    <div class="pipeline-track">
+      <div class="pipeline-line"><div class="flow"></div></div>
+      <div class="pipeline-node"><div class="node-dot">In</div><div class="node-label">Raw Data</div></div>
+      <div class="pipeline-node"><div class="node-dot">Pp</div><div class="node-label">Preprocess</div></div>
+      <div class="pipeline-node"><div class="node-dot">Vc</div><div class="node-label">Embeddings</div></div>
+      <div class="pipeline-node"><div class="node-dot">M</div><div class="node-label">Model / LLM</div></div>
+      <div class="pipeline-node"><div class="node-dot">Ev</div><div class="node-label">Evaluate</div></div>
+      <div class="pipeline-node"><div class="node-dot">Out</div><div class="node-label">Deploy</div></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">9.01</div><div class="lbl">CGPA</div></div>
+    <div class="stat"><div class="num">97<span class="u">%</span></div><div class="lbl">Classification Accuracy</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl">AI/ML Internships</div></div>
+    <div class="stat"><div class="num">1</div><div class="lbl">Paper Published</div></div>
+  </div>
+</header>
+
+<section id="about" class="wrap">
+  <div class="section-head"><span class="idx">01</span><h2>About</h2><div class="rule"></div></div>
+  <div class="about-grid">
+    <div>
+      <p>I'm a motivated AI Engineer with hands-on experience across Machine Learning, Deep Learning, Generative AI, Retrieval-Augmented Generation, Computer Vision, and Agentic AI.</p>
+      <p>Through internships and independent projects, I've built end-to-end AI applications with Python, TensorFlow, PyTorch, FastAPI, LangChain, and PostgreSQL — and I keep exploring emerging AI technologies as they land.</p>
+      <p>I care about systems that actually ship: measurable accuracy, real latency budgets, and interfaces non-technical people can trust.</p>
+    </div>
+    <div class="edu-card">
+      <div class="school">Arunachala College of Engineering for Women</div>
+      <div class="degree">B.Tech (Hons), Artificial Intelligence &amp; Data Science</div>
+      <div class="meta">
+        <span>Batch 2023 – 2027</span>
+        <span class="cgpa">CGPA 9.01</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <div class="section-head"><span class="idx">02</span><h2>Skills</h2><div class="rule"></div></div>
+  <div class="skill-groups">
+    <div class="skill-row">
+      <div class="cat">Languages</div>
+      <div class="chips"><span class="chip">Python</span><span class="chip">C</span></div>
+    </div>
+    <div class="skill-row">
+      <div class="cat">AI / ML</div>
+      <div class="chips">
+        <span class="chip">Machine Learning</span><span class="chip">Deep Learning</span>
+        <span class="chip">Generative AI</span><span class="chip">LLMs</span>
+        <span class="chip">Transformers</span><span class="chip">RAG</span>
+        <span class="chip">Computer Vision</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <div class="cat">Frameworks</div>
+      <div class="chips">
+        <span class="chip">TensorFlow</span><span class="chip">PyTorch</span>
+        <span class="chip">scikit-learn</span><span class="chip">LangChain</span>
+        <span class="chip">LangGraph</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <div class="cat">Data &amp; DB</div>
+      <div class="chips">
+        <span class="chip">Advanced SQL</span><span class="chip">Pandas</span>
+        <span class="chip">NumPy</span><span class="chip">PostgreSQL</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <div class="cat">Tools</div>
+      <div class="chips">
+        <span class="chip">Git / GitHub</span><span class="chip">VS Code</span>
+        <span class="chip">Jupyter</span><span class="chip">Google Colab</span>
+        <span class="chip">n8n</span><span class="chip">Postman</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="wrap">
+  <div class="section-head"><span class="idx">03</span><h2>Experience</h2><div class="rule"></div></div>
+  <div class="timeline">
+    <div class="exp-item">
+      <div class="when">Nov 2025 – Jan 2026<br>Remote</div>
+      <div class="rail"></div>
+      <div class="content">
+        <div class="role">AI Intern</div>
+        <div class="org">Infosys Springboard Virtual Internship 6.0</div>
+        <ul>
+          <li>Developed an end-to-end classification system using TF-IDF vectorization alongside classical ML models and fine-tuned transformers (BERT, DistilBERT) — up to 97% accuracy and a 0.95 F1-score.</li>
+          <li>Built and deployed a real-time Gradio dashboard for instant predictions, analytics visualizations, and enterprise-ready reporting.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="when">Jan 2025 – Feb 2025<br>On-site</div>
+      <div class="rail"></div>
+      <div class="content">
+        <div class="role">AI/ML Intern</div>
+        <div class="org">AK INFOPARK, Nagercoil, Tamil Nadu</div>
+        <ul>
+          <li>Implemented supervised and unsupervised learning models for classification tasks.</li>
+          <li>Worked on real-time data preprocessing and feature engineering pipelines; contributed to model evaluation and hyperparameter tuning using scikit-learn and TensorFlow.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="when">Jun 2025 – Jul 2025<br>On-site</div>
+      <div class="rail"></div>
+      <div class="content">
+        <div class="role">Data Analytics Intern</div>
+        <div class="org">Alric Infotech Pvt Ltd, Thiruvananthapuram, Kerala</div>
+        <ul>
+          <li>Conducted exploratory data analysis (EDA) and visualizations to support business insights.</li>
+          <li>Assisted in building dashboards and reports using Python and Power BI.</li>
+          <li>Collaborated with cross-functional teams to interpret data trends and optimize decision-making.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <div class="section-head"><span class="idx">04</span><h2>Projects</h2><div class="rule"></div></div>
+  <div class="projects">
+    <div class="project-card">
+      <div class="project-head">
+        <h3>Payanamatic — AI-Powered Immigration Screening System</h3>
+        <span class="project-link">Github ↗</span>
+      </div>
+      <div class="tech-tags">
+        <span class="tech-tag">Python</span><span class="tech-tag">FastAPI</span>
+        <span class="tech-tag">PostgreSQL</span><span class="tech-tag">ChromaDB</span>
+        <span class="tech-tag">DeepFace</span><span class="tech-tag">Face Recognition</span>
+        <span class="tech-tag">n8n</span><span class="tech-tag">JavaScript</span>
+      </div>
+      <ul>
+        <li>Built an AI-powered immigration screening platform using facial biometrics, vector embeddings, and AI-based risk screening to automate passenger identity verification, border clearance, and real-time decision support.</li>
+        <li>Integrated n8n for workflow automation and intelligent monitoring of high-risk passengers — reducing screening time by 30 seconds per traveler and automating 80%+ of routine screening workflows.</li>
+      </ul>
+    </div>
+    <div class="project-card">
+      <div class="project-head">
+        <h3>Document Summarizer + QA Bot</h3>
+        <span class="project-link">Live Demo ↗</span>
+      </div>
+      <div class="tech-tags">
+        <span class="tech-tag">Python</span><span class="tech-tag">NLP</span>
+        <span class="tech-tag">LangChain</span><span class="tech-tag">ChromaDB</span>
+        <span class="tech-tag">Hugging Face</span><span class="tech-tag">Groq API</span>
+        <span class="tech-tag">Streamlit</span>
+      </div>
+      <ul>
+        <li>Built a RAG system to summarize and answer questions from PDF, DOCX, and Excel documents, automating ingestion, chunking, embedding generation, semantic retrieval, and LLM-based summarization through an interactive Streamlit interface.</li>
+        <li>Reduced document review time by up to 70% by enabling contextual, source-backed question answering.</li>
+      </ul>
+    </div>
+  <div class="project-card">
+    <div class="project-head">
+      <h3>EmailSort — Smart Email Classifier & Urgency Prediction</h3>
+      <span class="project-link">Github ↗</span>
+    </div>
+    <div class="tech-tags">
+      <span class="tech-tag">Python</span><span class="tech-tag">FastAPI</span>
+      <span class="tech-tag">Gradio</span><span class="tech-tag">scikit-learn</span>
+      <span class="tech-tag">BERT</span><span class="tech-tag">DistilBERT</span>
+      <span class="tech-tag">TF-IDF</span><span class="tech-tag">SQL</span>
+    </div>
+    <ul>
+      <li>Developed a machine learning pipeline to classify enterprise emails into categories (spam, inquiry, complaint, feedback) and predict urgency levels (low, medium, high).</li>
+      <li>Applied TF‑IDF vectorization, feature engineering, and fine‑tuned transformer models (BERT, DistilBERT), achieving up to 97% accuracy and 0.95 F1‑score.</li>
+      <li>Deployed with FastAPI backend and Gradio dashboard for real‑time inference, analytics visualization, and enterprise‑ready reporting.</li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<section id="more" class="wrap">
+  <div class="section-head"><span class="idx">05</span><h2>Achievements</h2><div class="rule"></div></div>
+  <div class="ach-grid">
+    <div class="ach-card"><span class="mark">01</span><p>Secured Top 6 in "SHEHACKS" Hackathon, conducted by ACEW in collaboration with GenLab CC.</p></div>
+    <div class="ach-card"><span class="mark">02</span><p>Runner-Up in AI-Thon Event.</p></div>
+    <div class="ach-card"><span class="mark">03</span><p>Future Inventor Award by ACEW and IEI.</p></div>
+    <div class="ach-card"><span class="mark">04</span><p>Top 10 in "Sheயுகம்" hackathon.</p></div>
+  </div>
+
+  <div style="margin-top:64px;" class="bottom-grid">
+    <div class="bg-card">
+      <h4>Patent</h4>
+      <div class="entry">Arduino-Based Heart Rate Monitoring System in a Steering Wheel of the Car.</div>
+    </div>
+    <div class="bg-card">
+      <h4>Certifications</h4>
+      <div class="entry"><span class="yr">2024</span> — Generative AI: Working with LLMs, LinkedIn Learning</div>
+      <div class="entry"><span class="yr">2025</span> — LangChain for LLM Applications, DeepLearning.AI</div>
+    </div>
+    <div class="bg-card">
+      <h4>Paper Published</h4>
+      <div class="entry">Graph Neural Network–based electrochemical properties of Lithium-ion battery materials — SCOPUS indexed, AIP Conference Proceedings.</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" class="wrap">
+  <div class="contact-head">
+    <h2>Let's build something.</h2>
+    <p>Open to AI engineering roles and collaborations in ML, GenAI, and applied research.</p>
+  </div>
+  <div class="contact-links">
+    <a class="btn primary" href="mailto:inzeerazakariah@gmail.com">Email →</a>
+    <a class="btn ghost" href="tel:+919688688990">+91 96886 88990</a>
+    <a class="btn ghost" href="https://github.com/InzeeraZakariah" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/inzeera-z-32741330a/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+
+  <div class="foot-bottom">
+    <span>Kanyakumari, Tamil Nadu, India</span>
+    <span>© Inzeera Z</span>
+  </div>
+</footer>
+
+</body>
+</html>
